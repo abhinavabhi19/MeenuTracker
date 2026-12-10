@@ -99,6 +99,13 @@ class PaymentScheduleTests(TestCase):
         self.assertEqual(login.status_code, 200)
         self.assertContains(login, 'name="apple-mobile-web-app-capable" content="yes"')
 
+    def test_dashboard_accepts_railway_host_header(self):
+        response = self.client.get(
+            reverse("dashboard"),
+            HTTP_HOST="meenutracker.up.railway.app",
+        )
+        self.assertEqual(response.status_code, 200)
+
     def test_dashboard_metrics_are_monthly_but_upcoming_remains_all_future(self):
         today = timezone.localdate()
         month_start = today.replace(day=1)
