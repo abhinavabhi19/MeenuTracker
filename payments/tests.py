@@ -3,7 +3,7 @@ from decimal import Decimal
 
 from django.contrib.auth import get_user_model
 from django.contrib.staticfiles import finders
-from django.test import TestCase
+from django.test import Client, TestCase
 from django.urls import reverse
 from django.utils import timezone
 
@@ -105,6 +105,23 @@ class PaymentScheduleTests(TestCase):
             HTTP_HOST="meenutracker.up.railway.app",
         )
         self.assertEqual(response.status_code, 200)
+
+    def test_login_post_trusts_railway_https_origin(self):
+        client = Client(enforce_csrf_checks=True)
+        origin = "https://meenutracker.up.railway.app"
+        login_url = reverse("login")
+        response = client.get(login_url, secure=True, HTTP_HOST="meenutracker.up.railway.app")
+        self.assertEqual(response.status_code, 200)
+        csrf_token = client.cookies["csrftoken"].value
+
+        response = client.post(
+            login_url,
+            {"username": "meenu", "password": "test-password", "csrfmiddlewaretoken": csrf_token},
+            secure=True,
+            HTTP_HOST="meenutracker.up.railway.app",
+            HTTP_ORIGIN=origin,
+        )
+        self.assertRedirects(response, reverse("dashboard"))
 
     def test_dashboard_metrics_are_monthly_but_upcoming_remains_all_future(self):
         today = timezone.localdate()

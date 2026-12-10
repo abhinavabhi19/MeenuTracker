@@ -5,6 +5,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "django-insecure-local-development-key-change-before-deployment"
 DEBUG = True
 ALLOWED_HOSTS = ["localhost", "127.0.0.1", "meenutracker.up.railway.app"]
+CSRF_TRUSTED_ORIGINS = ["https://meenutracker.up.railway.app"]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
