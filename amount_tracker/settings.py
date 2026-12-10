@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 
@@ -50,7 +51,7 @@ ASGI_APPLICATION = "amount_tracker.asgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "NAME": Path(os.environ.get("DATABASE_PATH", str(BASE_DIR / "db.sqlite3"))),
     }
 }
 
