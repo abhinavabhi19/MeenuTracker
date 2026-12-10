@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "Glow Ledger",
+  "short_name": "Glow Ledger",
+  "description": "Track creator campaign payments, due dates, advances, and payment history.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fffaf9",
+  "theme_color": "#553047",
+  "icons": [
+    {
+      "src": "/static/icons/glow-ledger-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/icons/glow-ledger-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{% extends "payments/base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<div class="mx-auto mt-8 max-w-md rounded-3xl border border-rose-100 bg-white p-7 shadow-sm sm:p-9">
+  <div class="mb-6 text-center"><span class="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-rose-100 text-xl text-rose"><i class="fa-solid fa-sparkles"></i></span><h1 class="display mt-4 text-3xl font-bold text-plum">Welcome back</h1><p class="mt-2 text-sm text-stone-500">Sign in to your private creator ledger.</p></div>
+  {% if form.errors %}<p class="mb-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">That username and password didn’t match. Please try again.</p>{% endif %}
+  <form method="post" class="space-y-4">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+    <div><label class="mb-1.5 block text-sm font-semibold text-stone-700" for="{{ form.username.id_for_label }}">Username</label><input class="field" id="{{ form.username.id_for_label }}" name="{{ form.username.html_name }}" type="text" autocomplete="username" required autofocus></div>
+    <div><label class="mb-1.5 block text-sm font-semibold text-stone-700" for="{{ form.password.id_for_label }}">Password</label><input class="field" id="{{ form.password.id_for_label }}" name="{{ form.password.html_name }}" type="password" autocomplete="current-password" required></div>
+    <button class="w-full rounded-xl bg-plum px-5 py-3 font-semibold text-white hover:bg-[#402238]" type="submit">Sign in <i class="fa-solid fa-arrow-right ml-2"></i></button>
+  </form>
+</div>
+{% endblock %}

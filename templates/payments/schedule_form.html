@@ -1,0 +1,12 @@
+{% extends "payments/base.html" %}
+{% block title %}New schedule{% endblock %}
+{% block content %}
+<header class="mb-7"><p class="mb-2 text-sm font-semibold uppercase tracking-[.18em] text-rose">A little admin, beautifully done</p><h1 class="display text-4xl font-bold text-plum">New payment schedule</h1><p class="mt-2 text-stone-500">Keep the important details of this collaboration in one place.</p></header>
+<form method="post" class="max-w-3xl rounded-2xl border border-rose-100 bg-white p-5 shadow-sm sm:p-8">{% csrf_token %}
+  {% if form.non_field_errors %}<div class="mb-5 rounded-xl bg-red-50 p-3 text-sm text-red-700">{{ form.non_field_errors }}</div>{% endif %}
+  <div class="grid gap-5 sm:grid-cols-2">
+    {% for field in form %}<div class="{% if field.name == 'description' %}sm:col-span-2{% endif %}"><label class="mb-1.5 block text-sm font-semibold text-stone-700" for="{{ field.id_for_label }}">{{ field.label }}{% if field.name == "advance_amount" %}<span class="ml-1 font-normal text-stone-400">(optional)</span>{% endif %}</label>{{ field }}{% if field.help_text %}<p class="mt-1 text-xs text-stone-400">{{ field.help_text }}</p>{% endif %}{% for error in field.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}</div>{% endfor %}
+  </div>
+  <div class="mt-7 flex flex-wrap gap-3"><button class="rounded-xl bg-plum px-5 py-3 text-sm font-semibold text-white hover:bg-[#402238]" type="submit"><i class="fa-solid fa-floppy-disk mr-2"></i>Save schedule</button><a class="rounded-xl border border-rose-100 px-5 py-3 text-sm font-semibold text-stone-600 hover:bg-blush" href="{% url 'schedule_list' %}">Cancel</a></div>
+</form>
+{% endblock %}
